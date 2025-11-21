@@ -1,0 +1,93 @@
+# ==============================================================================
+# PYTHON GITIGNORE - Flask, Pandas, NumPy, MySQL
+# ==============================================================================
+
+# Python cache dan compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Python distribution packages
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.conda/
+conda-meta/
+
+# Environment variables
+.env
+.ENV
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Flask specific
+instance/
+.webassets-cache
+tmp/
+
+# NumPy/Pandas temporary files
+*.npy
+*.npz
+*.pkl
+*.pickle
+
+# MySQL dumps (jika ada)
+*.sql
+*.dump
+*.bak
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Log files
+*.log
+logs/
+debug.log
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Local development
+config/local.py
+config/development.py
+.env.local
+.env.development
+*.local
+
+# Cache directories
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Backup files
+*.backup
+*.bak
+*.orig
+*.old
