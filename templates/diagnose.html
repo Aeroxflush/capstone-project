@@ -1,0 +1,27 @@
+{% extends 'index.html' %} {% block title %}Diagnosis BSOD{% endblock %} {%
+block content %}
+<div class="card mt-5 p-4">
+  <h3 class="text-center pt-5 mb-4">Masukkan Kode Error BSOD</h3>
+  <form method="post">
+    <div class="form-group">
+      <input
+        type="text"
+        data-role="input"
+        name="stop_code"
+        placeholder="Contoh: MEMORY_MANAGEMENT"
+        required
+      />
+    </div>
+    <button class="button primary mt-2" type="submit">Diagnosa</button>
+  </form>
+
+  {% if result %}
+  <div class="mt-4 bg-light p-3 border bd-default border-radius-5">
+    <h5>Hasil Diagnosis</h5>
+    <p><b>Kode Error:</b> {{ result.stop_code }}</p>
+    <p><b>Deskripsi:</b> {{ result.deskripsi }}</p>
+    <p><b>Penyebab:</b> {{ result.penyebab }} ({{ result.kode_penyebab }})</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

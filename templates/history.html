@@ -1,0 +1,224 @@
+{% extends 'index.html' %} {% block title %}Riwayat Diagnosa BSOD{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            <i class="bi bi-clock-history me-2"></i>
+            Riwayat Diagnosa BSOD
+          </h4>
+        </div>
+        <div class="card-body">
+          {% if data %}
+          <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle">
+              <thead class="table-dark">
+                <tr>
+                  <th>No.</th>
+                  <th width="15%">Stop Code</th>
+                  <th>Penyebab</th>
+                  <th>Tingkat Keparahan</th>
+                  <th width="10%">Confidence</th>
+                  <th width="20%">Waktu Diagnosa</th>
+                  <th width="10%">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="small">
+                {% for row in data %} {% set confidence_int = row[6] | int %}
+                <tr>
+                  <td class="fw-bold text-center">{{ loop.index }}</td>
+                  <td>
+                    <span class="text-danger">{{ row[1] }}</span>
+                  </td>
+                  <td>
+                    <strong>{{ row[2] }}</strong>
+                  </td>
+                  <td>
+                    {% if row[3] in ['Critical', 'High'] %}
+                    <span class="badge bg-danger">{{ row[3] }}</span>
+                    {% elif row[3] == 'Medium' %}
+                    <span class="badge bg-warning">Medium</span>
+                    {% else %}
+                    <span class="badge bg-secondary">{{ row[3] }}</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if confidence_int >= 70 %}
+                    <span class="badge bg-danger">{{ row[6] }}%</span>
+                    {% else %}
+                    <span class="badge bg-warning">{{ row[6] }}%</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <small class="text-muted">
+                      <i class="bi bi-calendar-event me-1"></i>
+                      {{ row[7] }}
+                    </small>
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-sm btn-outline-primary"
+                      data-bs-toggle="tooltip"
+                      title="Lihat Detail"
+                      onclick="showDetail('{{ row[1] }}', '{{ row[2] }}', '{{ row[3] }}', '{{ row[4] }}', '{{ row[6] }}', '{{ row[7] }}')"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="text-center py-5">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <h5 class="text-muted mt-3">Belum ada riwayat diagnosa</h5>
+            <p class="text-muted">Hasil diagnosa akan muncul di sini</p>
+            <a href="/diagnose" class="btn btn-primary mt-3">
+              <i class="bi bi-plus-circle me-2"></i>Lakukan Diagnosa
+            </a>
+          </div>
+          {% endif %}
+        </div>
+        {% if data %}
+        <div class="card-footer bg-light">
+          <div class="row">
+            <div class="col-md-6">
+              <small class="text-muted">
+                Total: <strong>{{ data|length }}</strong> riwayat diagnosa
+              </small>
+            </div>
+            <div class="col-md-6 text-end">
+              <small class="text-muted">
+                Terakhir update: {{ data[0][6] if data else '-' }}
+              </small>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal buat detail -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Detail Diagnosa</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <p>
+              <strong>Stop Code:</strong>
+              <span id="detailStopCode" class="text-danger fw-bold"></span>
+            </p>
+            <p><strong>Penyebab:</strong> <span id="detailPenyebab"></span></p>
+            <p>
+              <strong>Tingkat Keparahan:</strong>
+              <span id="detailKeparahan"></span>
+            </p>
+          </div>
+          <div class="col-md-6">
+            <p>
+              <strong>Confidence:</strong> <span id="detailConfidence"></span>
+            </p>
+            <p><strong>Waktu:</strong> <span id="detailWaktu"></span></p>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-12">
+            <p><strong>Deskripsi:</strong></p>
+            <p id="detailDeskripsi" class="text-muted"></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .table th {
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card {
+    border: none;
+    border-radius: 12px;
+  }
+  .table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05) !important;
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+  }
+</style>
+
+<script>
+  function showDetail(
+    stopCode,
+    penyebab,
+    keparahan,
+    deskripsi,
+    confidence,
+    waktu
+  ) {
+    document.getElementById("detailStopCode").textContent = stopCode;
+    document.getElementById("detailPenyebab").textContent = penyebab;
+    document.getElementById("detailKeparahan").innerHTML =
+      getSeverityBadge(keparahan);
+    document.getElementById("detailDeskripsi").textContent = deskripsi;
+    document.getElementById("detailConfidence").innerHTML = getConfidenceBadge(
+      parseInt(confidence)
+    );
+    document.getElementById("detailWaktu").textContent = waktu;
+
+    var modal = new bootstrap.Modal(document.getElementById("detailModal"));
+    modal.show();
+  }
+
+  function getSeverityBadge(severity) {
+    if (severity === "Critical") {
+      return '<span class="badge bg-danger">Critical</span>';
+    } else if (severity === "High" || severity === "Medium") {
+      return '<span class="badge bg-warning">' + severity + "</span>";
+    } else {
+      return '<span class="badge bg-secondary">' + severity + "</span>";
+    }
+  }
+
+  function getConfidenceBadge(confidence) {
+    if (confidence >= 70) {
+      return '<span class="badge bg-danger">' + confidence + "%</span>";
+    } else {
+      return '<span class="badge bg-warning">' + confidence + "%</span>";
+    }
+  }
+
+  // Initialize tooltips
+  document.addEventListener("DOMContentLoaded", function () {
+    var tooltipTriggerList = [].slice.call(
+      document.querySelectorAll('[data-bs-toggle="tooltip"]')
+    );
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  });
+</script>
+{% endblock %}

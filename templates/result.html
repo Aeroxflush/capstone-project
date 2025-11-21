@@ -1,0 +1,9 @@
+{% extends 'diagnose.html' %} {% block title %}Hasil Diagnosis{% endblock %} {%
+block content %} {% if hasil %} {% if hasil.error %}
+<p>{{ hasil.error }}</p>
+{% else %}
+<h3>{{ hasil.penyebab }}</h3>
+<p>{{ hasil.deskripsi }}</p>
+<p><b>Solusi:</b> {{ hasil.solusi }}</p>
+<p><i>Confidence: {{ hasil.confidence }}%</i></p>
+{% endif %} {% endif %} {% endblock %}

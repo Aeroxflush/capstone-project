@@ -1,0 +1,21 @@
+Stop_Code;Gejala_Memory;Gejala_Driver;Gejala_Disk;Gejala_Overheat;Gejala_OS;Gejala_Software;Gejala_Hardware;Kode_Penyebab;Penyebab;Tingkat_Keparahan;Deskripsi;Solusi
+MEMORY_MANAGEMENT;1;0;0;0;0;0;1;R;RAM Failure;High;Error pada pengelolaan memori fisik;Jalankan Windows Memory Diagnostic, test RAM dengan MemTest86, ganti modul RAM yang rusak
+DRIVER_IRQL_NOT_LESS_OR_EQUAL;0;1;0;0;0;0;1;D;Driver Issue;Medium;Konflik driver menyebabkan akses memori ilegal;Update driver, uninstall driver terbaru, gunakan Driver Verifier
+INACCESSIBLE_BOOT_DEVICE;0;0;1;0;0;0;1;K;Disk Failure;High;Perangkat boot gagal diakses saat startup;Cek kabel SATA/IDE, boot order, atau ganti disk
+SYSTEM_THREAD_EXCEPTION_NOT_HANDLED;0;1;0;0;0;1;0;D;Driver Issue;Medium;Exception tidak tertangani di system thread;Update driver, cek compatibility software, scan malware
+KERNEL_DATA_INPAGE_ERROR;0;0;1;0;0;0;1;K;Disk Failure;High;Gagal membaca data kernel dari disk;Cek kabel SATA/IDE, bad sector scan, backup data penting
+VIDEO_TDR_FAILURE;0;0;0;1;0;0;1;H;Overheating;Medium;GPU tidak merespons karena overheating;Bersihkan kipas GPU, improve airflow, update driver GPU, monitor suhu
+CRITICAL_PROCESS_DIED;0;0;0;0;1;0;0;S;System File Corrupt;High;Proses penting sistem berhenti tiba-tiba;Jalankan SFC /scannow, DISM repair, system restore
+PFN_LIST_CORRUPT;1;0;0;0;0;0;1;R;RAM Failure;High;Kerusakan pada page frame number list (RAM);Test RAM dengan MemTest86, ganti RAM yang rusak
+SYSTEM_SERVICE_EXCEPTION;0;1;0;0;0;1;0;D;Driver Issue;Medium;Service sistem crash akibat driver bug;Update Windows, update driver, uninstall software conflict
+UNMOUNTABLE_BOOT_VOLUME;0;0;1;0;0;0;1;K;Disk Failure;High;Volume boot tidak bisa dimount;Jalankan chkdsk, perbaiki MBR, backup data dan format ulang
+CLOCK_WATCHDOG_TIMEOUT;0;0;0;1;0;0;1;H;Overheating;Critical;CPU tidak merespons karena panas berlebih atau deadlock;Bersihkan CPU dan heatsink, apply thermal paste, cek pendingin
+BAD_SYSTEM_CONFIG_INFO;0;0;0;0;1;0;0;S;System File Corrupt;High;Konfigurasi registry atau file sistem rusak;Jalankan SFC /scannow, system restore, atau repair installation
+IRQL_NOT_LESS_OR_EQUAL;0;1;0;0;0;0;1;D;Driver Issue;Medium;Driver mengakses memori dengan level prioritas tidak semestinya;Update driver, uninstall driver bermasalah, cek hardware
+KERNEL_SECURITY_CHECK_FAILURE;1;1;0;0;1;1;1;D;Driver Issue;High;Kernel mendeteksi pelanggaran integritas sistem;Update driver, scan malware, test RAM
+DPC_WATCHDOG_VIOLATION;0;1;1;0;0;0;1;D;Driver Issue;High;Timeout DPC watchdog, sering terkait driver storage;Update driver storage (SATA/AHCI), update firmware SSD
+MACHINE_CHECK_EXCEPTION;0;0;0;1;0;0;1;H;Overheating;Critical;CPU error atau overheating;Monitor suhu CPU, apply thermal paste baru, cek PSU
+NTFS_FILE_SYSTEM;0;0;1;0;0;0;1;K;Disk Failure;High;Kerusakan sistem file NTFS;Jalankan chkdsk /f /r, backup data, check disk health
+UNEXPECTED_STORE_EXCEPTION;0;0;1;0;0;0;1;K;Disk Failure;High;Exception pada memory store terkait disk;Cek SSD/HDD health, update driver storage, test RAM
+WHEA_UNCORRECTABLE_ERROR;0;0;0;1;0;0;1;H;Hardware Failure;Critical;Error hardware fatal (CPU/RAM/Motherboard);Test hardware components, update BIOS, monitor suhu
+PAGE_FAULT_IN_NONPAGED_AREA;1;1;0;0;0;0;1;R;RAM Failure;High;Page fault di area non-paged memory;Test RAM, update driver, cek hardware compatibility

@@ -1,0 +1,15 @@
+﻿Stop_Code;Gejala_Memory;Gejala_Driver;Gejala_Disk;Gejala_Overheat;Gejala_OS;Kode_Penyebab;Penyebab;Deskripsi
+MEMORY_MANAGEMENT;1;0;0;0;0;R;RAM Failure;Error pada pengelolaan memori fisik
+DRIVER_IRQL_NOT_LESS_OR_EQUAL;0;1;0;0;0;D;Driver Issue;Konflik driver menyebabkan akses memori ilegal
+INACCESSIBLE_BOOT_DEVICE;0;0;1;0;0;K;Disk Failure;Perangkat boot gagal diakses saat startup
+VIDEO_TDR_FAILURE;0;0;0;1;0;H;Overheating;GPU tidak merespons karena overheating
+CRITICAL_PROCESS_DIED;0;0;0;0;1;S;System File Corrupt;Proses penting sistem berhenti tiba-tiba
+PFN_LIST_CORRUPT;1;0;0;0;0;R;RAM Failure;Kerusakan pada page frame number list (RAM)
+SYSTEM_SERVICE_EXCEPTION;0;1;0;0;0;D;Driver Issue;Service sistem crash akibat driver bug
+UNMOUNTABLE_BOOT_VOLUME;0;0;1;0;0;K;Disk Failure;Volume boot tidak bisa dimount
+CLOCK_WATCHDOG_TIMEOUT;0;0;0;1;0;H;Overheating;CPU tidak merespons karena panas berlebih atau deadlock
+BAD_SYSTEM_CONFIG_INFO;0;0;0;0;1;S;System File Corrupt;Konfigurasi registry atau file sistem rusak
+IRQL_NOT_LESS_OR_EQUAL;0;1;0;0;0;D;Driver Issue;Driver mengakses memori dengan level prioritas yang tidak semestinya, biasanya akibat driver rusak atau konflik hardware.
+KERNEL_SECURITY_CHECK_FAILURE;1;1;0;0;1;D;Driver Issue;Kernel mendeteksi pelanggaran integritas sistem, umumnya disebabkan oleh driver tidak kompatibel, kerusakan memori, atau infeksi malware.
+DPC_WATCHDOG_VIOLATION;0;1;1;0;0;D;Driver Issue;Sistem tidak merespons dalam waktu yang diharapkan oleh kernel. Umumnya akibat driver SSD, firmware, atau masalah I/O yang lambat.
+PAGE_FAULT_IN_NONPAGED_AREA;1;1;0;0;0;R;RAM Failure;Software bermasalah (driver rusak, antivirus) atau RAM yang rusak
