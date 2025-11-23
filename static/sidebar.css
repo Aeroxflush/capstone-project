@@ -1,0 +1,27 @@
+/* Scroll Sidebar */
+#mainSidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 253px;
+  height: 100vh;
+  z-index: 1000;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-thumb {
+  background-color: #555;
+  border-radius: 10px;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: #777;
+}

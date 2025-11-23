@@ -1,0 +1,66 @@
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.bg-gradient-success {
+  background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+}
+
+.icon-container {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.card {
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.cursor-pointer:hover {
+  transform: scale(1.02);
+  background-color: #007bff !important;
+  color: white !important;
+}
+
+.input-group-text {
+  border-radius: 8px 0 0 8px !important;
+}
+
+.form-control {
+  border-radius: 0 8px 8px 0 !important;
+}
+
+.btn {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.badge {
+  border-radius: 6px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .col-lg-6 {
+    margin-bottom: 2rem;
+  }
+}

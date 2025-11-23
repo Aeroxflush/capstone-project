@@ -1,0 +1,15 @@
+.table th {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.card {
+  border: none;
+  border-radius: 12px;
+}
+.table-hover tbody tr:hover {
+  background-color: rgba(0, 123, 255, 0.05) !important;
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}

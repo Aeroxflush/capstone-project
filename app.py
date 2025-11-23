@@ -3,9 +3,11 @@ from flask import Flask, render_template, request, jsonify
 from bam_model import BAMBSODDiagnosis
 from db import add_history, get_history, init_mysql
 from datetime import datetime
+import pandas as pd
 
 app = Flask(__name__)
-diagnosis_system = BAMBSODDiagnosis("bsod_dataset-V3.csv")
+dataset_path = "bsod_dataset-V3.csv"
+diagnosis_system = BAMBSODDiagnosis(dataset_path)
 
 init_mysql()
 
@@ -30,17 +32,34 @@ def diagnose():
         # Jalankan diagnosa berdasarkan kode BSOD
         hasil = diagnosis_system.diagnose_from_bsod_code(stop_code)
 
+        hasil["stop_code"] = stop_code
+
     if hasil["kode_penyebab"] != "NOT_FOUND":
         waktu = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         add_history(stop_code, hasil, waktu)
 
-    return render_template("result.html", hasil=hasil)
+    return render_template("diagnose.html", hasil=hasil)
 
 
 @app.route("/history")
 def history():
     data = get_history()
-    return render_template("history.html", data=data)
+    return render_template("history.html", data=data, datatables_required=True)
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+@app.route("/dataset")
+def dataset():
+    df = pd.read_csv(dataset_path, sep=";")
+    data = df.to_dict(orient="records")
+    columns = df.columns.tolist()
+    return render_template(
+        "dataset.html", data=data, columns=columns, datatables_required=True
+    )
 
 
 if __name__ == "__main__":

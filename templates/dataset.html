@@ -1,0 +1,140 @@
+{% extends "index.html" %} {% block title %}Dataset BSOD{% endblock %} {% block
+content %}
+
+<div class="container-fluid py-0 px-3">
+  <!-- Compact Header -->
+  <div class="row mb-3 sticky-top bg-white py-0 border-bottom">
+    <div class="col">
+      <h5 class="mb-0 text-primary">
+        <i class="bi bi-database me-2"></i>Isi Dataset
+      </h5>
+      <small class="text-muted">
+        <strong>{{ data|length }}</strong>
+        Records telah dimuat
+      </small>
+    </div>
+    <div class="col-auto text-muted small">
+      <span>
+        <i class="bi bi-info-circle me-1"></i>
+        Tahan
+        <span class="badge bg-black"><i class="bi bi-shift"></i> Shift</span>
+        sambil scroll mouse untuk geser kiri-kanan</span
+      >
+    </div>
+  </div>
+
+  <!-- Compact Table -->
+  <div class="table-responsive">
+    <table
+      id="datasetTable"
+      class="table table-sm table-striped table-bordered table-hover mb-0"
+    >
+      <thead class="table-light border border-black border-top-0">
+        <tr class="">
+          <th class="border-0"></th>
+          <th
+            colspan="7"
+            class="px-0 py-0 border-0 fw-semibold fs-6 text-center bg-light"
+          >
+            Gejala
+          </th>
+          <th class="border-0"></th>
+          <th class="border-0"></th>
+          <th class="border-0"></th>
+          <th class="border-0"></th>
+          <th class="border-0"></th>
+        </tr>
+        <tr>
+          <th
+            class="border border-black border-top-0 fw-semibold fs-6 text-start"
+          >
+            Stop Code
+          </th>
+          <!-- Stop Code -->
+          <th
+            class="px-2 border border-black border-top-0 fw-semibold small text-center"
+          >
+            Memory
+          </th>
+          <th
+            class="px-2 border border-black border-top-0 fw-semibold small text-center"
+          >
+            Driver
+          </th>
+          <th
+            class="px-2 border border-black border-top-0 fw-semibold small text-center"
+          >
+            Disk
+          </th>
+          <th
+            class="px-2 border border-black border-top-0 fw-semibold small text-center"
+          >
+            Overheat
+          </th>
+          <th
+            class="px-2 border border-black border-top-0 fw-semibold small text-center"
+          >
+            OS
+          </th>
+          <th
+            class="px-2 border border-black border-top-0 fw-semibold small text-center"
+          >
+            Software
+          </th>
+          <th
+            class="px-2 border border-black border-top-0 fw-semibold smaller text-center"
+          >
+            Hardware
+          </th>
+          <th
+            class="border border-black border-top-0 fw-semibold fs-6 text-center"
+          >
+            Kode
+          </th>
+          <th
+            class="border border-black border-top-0 fw-semibold fs-6 text-center"
+          >
+            Penyebab
+          </th>
+          <th
+            class="border border-black border-top-0 fw-semibold fs-6 text-center"
+          >
+            Keparahan
+          </th>
+          <th
+            class="px-5 border border-black border-top-0 fw-semibold fs-6 text-center"
+          >
+            Deskripsi
+          </th>
+          <th
+            class="px-5 border border-black border-top-0 fw-semibold fs-6 text-center"
+          >
+            Solusi
+          </th>
+        </tr>
+      </thead>
+      <tbody class="small">
+        {% for row in data %}
+        <tr>
+          <!-- Stop Code & keparahan rata kiri -->
+          <td class="px-2 py-1 text-muted font-monospace small text-start">
+            {{ row[columns[0]] }}
+          </td>
+
+          <!-- Kolom gejala (Memory sampai Hardware) rata tengah -->
+          {% for col in columns[1:11] %}
+          <td class="px-2 py-1 text-muted small text-center">{{ row[col] }}</td>
+          {% endfor %}
+
+          <!-- Kolom Kode sampai Solusi rata tengah -->
+          {% for col in columns[11:] %}
+          <td class="px-2 py-1 text-muted small text-start">{{ row[col] }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='tables.js') }}"></script>
+{% endblock %}

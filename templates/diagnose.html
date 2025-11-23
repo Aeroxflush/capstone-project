@@ -1,27 +1,123 @@
-{% extends 'index.html' %} {% block title %}Diagnosis BSOD{% endblock %} {%
-block content %}
-<div class="card mt-5 p-4">
-  <h3 class="text-center pt-5 mb-4">Masukkan Kode Error BSOD</h3>
-  <form method="post">
-    <div class="form-group">
-      <input
-        type="text"
-        data-role="input"
-        name="stop_code"
-        placeholder="Contoh: MEMORY_MANAGEMENT"
-        required
-      />
-    </div>
-    <button class="button primary mt-2" type="submit">Diagnosa</button>
-  </form>
+{% extends 'index.html' %} {% block title %}Diagnosis{% endblock %} {% block
+content %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='diagnose.css') }}"
+/>
+<script src="{{ url_for('static', filename='diagnose.js') }}"></script>
 
-  {% if result %}
-  <div class="mt-4 bg-light p-3 border bd-default border-radius-5">
-    <h5>Hasil Diagnosis</h5>
-    <p><b>Kode Error:</b> {{ result.stop_code }}</p>
-    <p><b>Deskripsi:</b> {{ result.deskripsi }}</p>
-    <p><b>Penyebab:</b> {{ result.penyebab }} ({{ result.kode_penyebab }})</p>
+<div class="container-fluid py-4">
+  <div class="row">
+    {% include 'result.html' %}
+
+    <!-- Diagnosis Form - RIGHT SIDE -->
+    <div class="col-12 col-lg-6">
+      <!-- Diagnosis Form -->
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-2">
+          <form method="post" id="diagnosisForm">
+            <div class="form-group mb-4">
+              <label
+                for="stop_code"
+                class="form-label fw-semibold text-dark mb-2"
+              >
+                <i class="bi bi-code-slash me-2 text-primary"></i>
+                Input Stop Code
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0">
+                  <i class="bi bi-window-dash text-muted"></i>
+                </span>
+                <input
+                  type="text"
+                  class="form-control border-start-0 py-0 font-monospace"
+                  id="stop_code"
+                  name="stop_code"
+                  placeholder="Contoh: MEMORY_MANAGEMENT"
+                  required
+                  autocomplete="off"
+                  autofocus
+                />
+              </div>
+              <div class="form-text text-muted mt-2">
+                <i class="bi bi-info-circle me-1"></i>
+                Masukkan stop code yang muncul di layar biru
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary py-1 fw-semibold">
+                <i class="bi bi-cpu me-2"></i>
+                Proses!
+                <span
+                  class="spinner-border spinner-border-sm ms-2 d-none"
+                  id="loadingSpinner"
+                ></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Quick Examples -->
+      <div class="card shadow-sm border-0 mt-4">
+        <div class="card-body">
+          <h6 class="text-muted mb-3 text-center">
+            <i class="bi bi-lightning me-2"></i>
+            Stop Code Umum
+          </h6>
+          <div class="row g-2 text-center font-monospace">
+            <div class="col-6">
+              <span
+                class="badge bg-light text-dark border cursor-pointer w-100"
+                onclick="fillExample('MEMORY_MANAGEMENT')"
+              >
+                MEMORY_MANAGEMENT
+              </span>
+            </div>
+            <div class="col-6">
+              <span
+                class="badge bg-light text-dark border cursor-pointer w-100"
+                onclick="fillExample('IRQL_NOT_LESS_OR_EQUAL')"
+              >
+                IRQL_NOT_LESS_OR_EQUAL
+              </span>
+            </div>
+            <div class="col-6">
+              <span
+                class="badge bg-light text-dark border cursor-pointer w-100"
+                onclick="fillExample('PAGE_FAULT_IN_NONPAGED_AREA')"
+              >
+                PAGE_FAULT_IN_NONPAGED_AREA
+              </span>
+            </div>
+            <div class="col-6">
+              <span
+                class="badge bg-light text-dark border cursor-pointer w-100"
+                onclick="fillExample('SYSTEM_SERVICE_EXCEPTION')"
+              >
+                SYSTEM_SERVICE_EXCEPTION
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Box -->
+      <div class="card border-0 bg-light mt-4">
+        <div class="card-body">
+          <h6 class="text-primary mb-3">
+            <i class="bi bi-question-circle me-2"></i>
+            Cara Menggunakan
+          </h6>
+          <ol class="small text-muted mb-0">
+            <li class="mb-2">Masukkan Stop Code BSOD ke form di atas</li>
+            <li class="mb-2">Klik "Proses!"</li>
+            <li>Lihat hasil diagnosis di sebelah kiri</li>
+          </ol>
+        </div>
+      </div>
+    </div>
   </div>
-  {% endif %}
 </div>
 {% endblock %}
