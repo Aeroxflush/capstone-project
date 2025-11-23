@@ -24,6 +24,32 @@ $(document).ready(function () {
       });
     });
 
+    $(document).ready(function () {
+      $("#historyTable").DataTable({
+        responsive: true,
+        pageLength: 10,
+        lengthMenu: [
+            [10, 15, 25, -1],
+            [10, 15, 25, "Semua"],
+        ],
+        scrollY: "500px",
+        scrollX: true,
+        scrollCollapse: true,
+        paging: true,
+        fixedHeader: true,
+        ordering: false,
+        language: {
+          search: "Cari:",
+          lengthMenu: "Tampilkan _MENU_ records",
+          info: "Halaman _START_ sampai _END_",
+          paginate: {
+            previous: "‹",
+            next: "›",
+          },
+        },
+      });
+    });
+
     function showDetail(
       stopCode,
       penyebab,
