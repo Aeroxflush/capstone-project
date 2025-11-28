@@ -35,7 +35,7 @@
 .timeline-step:not(:last-child):after {
   content: "";
   position: absolute;
-  left: -1.75rem;
+  left: -1rem;
   top: 50px;
   bottom: -2rem;
   width: 2px;
