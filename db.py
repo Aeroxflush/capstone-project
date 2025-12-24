@@ -1,4 +1,5 @@
 import mysql.connector
+from mysql.connector import errorcode
 from datetime import datetime
 
 DB_NAME = "bsod_app"
@@ -31,10 +32,10 @@ def init_mysql():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    cursor.execute(
-        """
+    create_history = """
         CREATE TABLE IF NOT EXISTS history (
-            id INT AUTO_INCREMENT PRIMARY KEY,
+            id_hist INT AUTO_INCREMENT PRIMARY KEY,
+            id_pel VARCHAR(50) NOT NULL,
             stop_code VARCHAR(255),
             penyebab VARCHAR(255),
             tingkat_keparahan VARCHAR(25),
@@ -44,23 +45,47 @@ def init_mysql():
             waktu DATETIME
         )
     """
-    )
+    cursor.execute(create_history)
+
+    # 3. buat tabel pelanggan kalau belum ada
+    create_customers = """
+        CREATE TABLE IF NOT EXISTS customers (
+            id_pel VARCHAR(50) PRIMARY KEY,
+            nama VARCHAR(255),
+            tanggal_datang DATETIME,
+            keluhan TEXT
+        )
+    """
+    cursor.execute(create_customers)
+
+    # foreign key
+    create_index_safe(cursor, "CREATE INDEX idx_history_idpel ON history (id_pel)")
+    create_index_safe(cursor, "CREATE INDEX idx_history_created ON history (waktu)")
 
     conn.commit()
     cursor.close()
     conn.close()
 
 
-def add_history(stop_code, hasil_diagnosa, waktu):
+def create_index_safe(cursor, sql):
+    try:
+        cursor.execute(sql)
+    except Exception as e:
+        if "Duplicate key name" not in str(e):
+            raise e
+
+
+def add_history(id_pel, stop_code, hasil_diagnosa, waktu):
     conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute(
         """
-        INSERT INTO history (stop_code, penyebab, tingkat_keparahan, deskripsi, solusi, confidence, waktu)
-        VALUES (%s, %s, %s, %s, %s, %s, %s)
+        INSERT INTO history (id_pel, stop_code, penyebab, tingkat_keparahan, deskripsi, solusi, confidence, waktu)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s )
     """,
         (
+            id_pel,
             stop_code,
             hasil_diagnosa["penyebab"],
             hasil_diagnosa["tingkat_keparahan"],
@@ -80,9 +105,26 @@ def get_history():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM history ORDER BY id DESC")
+    cursor.execute("SELECT * FROM history ORDER BY id_hist DESC")
     rows = cursor.fetchall()
 
     cursor.close()
     conn.close()
     return rows
+
+
+def add_customer(id_pel, nama, tanggal_datang, keluhan):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        INSERT IGNORE INTO customers (id_pel, nama, tanggal_datang, keluhan)
+        VALUES (%s, %s, %s, %s)
+        """,
+        (id_pel, nama, tanggal_datang, keluhan),
+    )
+
+    conn.commit()
+    cursor.close()
+    conn.close()

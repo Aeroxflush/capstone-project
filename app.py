@@ -1,7 +1,7 @@
 # app.py
 from flask import Flask, render_template, request, jsonify
 from bam_model import BAMBSODDiagnosis
-from db import add_history, get_history, init_mysql
+from db import add_history, get_history, init_mysql, add_customer
 from datetime import datetime
 import pandas as pd
 
@@ -24,19 +24,23 @@ def show_diagnose_page():
 
 @app.route("/diagnose", methods=["POST"])
 def diagnose():
-    hasil = None
+    stop_code = request.form.get("stop_code", "").strip().upper()
 
-    if request.method == "POST":
-        stop_code = request.form.get("stop_code", "").strip().upper()
+    id_pel = request.form.get("id_pel")
+    nama = request.form.get("nama")
+    keluhan = request.form.get("keluhan")
+    tanggal_datang = datetime.now()
 
-        # Jalankan diagnosa berdasarkan kode BSOD
-        hasil = diagnosis_system.diagnose_from_bsod_code(stop_code)
+    # tambahkan ke tabel pelanggan
+    add_customer(id_pel, nama, tanggal_datang, keluhan)
 
-        hasil["stop_code"] = stop_code
+    # diagnose
+    hasil = diagnosis_system.diagnose_from_bsod_code(stop_code)
+    hasil["stop_code"] = stop_code
 
     if hasil["kode_penyebab"] != "NOT_FOUND":
-        waktu = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        add_history(stop_code, hasil, waktu)
+        waktu = datetime.now()
+        add_history(id_pel, stop_code, hasil, waktu)
 
     return render_template("diagnose.html", hasil=hasil)
 

@@ -10,13 +10,79 @@ content %}
   <div class="row">
     {% include 'result.html' %}
 
-    <!-- Diagnosis Form - RIGHT SIDE -->
+    <!-- Diagnosis Form - SEBELAH KANAN -->
     <div class="col-12 col-lg-6">
       <!-- Diagnosis Form -->
       <div class="card shadow-lg border-0">
         <div class="card-body p-2">
           <form method="post" id="diagnosisForm">
             <div class="form-group mb-4">
+              <label class="form-label fw-semibold text-dark"
+                ><i class="bi bi-person-fill-add me-2 text-primary"></i>
+                Data Pelanggan
+              </label>
+
+              <div class="container mb-4">
+                <!-- ID Pelanggan -->
+                <div class="d-flex align-items-center mb-3">
+                  <label
+                    class="small fw-semibold text-dark"
+                    style="width: 160px"
+                    >ID Pelanggan</label
+                  >
+                  <input
+                    type="text"
+                    name="id_pel"
+                    class="form-control form-control-sm flex-grow-1"
+                    required
+                  />
+                </div>
+
+                <!-- Nama Pelanggan -->
+                <div class="d-flex align-items-center mb-3">
+                  <label
+                    class="small fw-semibold text-dark"
+                    style="width: 160px"
+                    >Nama Pelanggan</label
+                  >
+                  <input
+                    type="text"
+                    name="nama_pel"
+                    class="form-control form-control-sm flex-grow-1"
+                    required
+                  />
+                </div>
+
+                <!-- Tanggal Datang -->
+                <div class="d-flex align-items-center mb-3">
+                  <label
+                    class="small fw-semibold text-dark"
+                    style="width: 160px"
+                    >Tanggal Datang</label
+                  >
+                  <input
+                    type="date"
+                    name="tanggal_datang"
+                    class="form-control form-control-sm flex-grow-1"
+                    required
+                  />
+                </div>
+
+                <!-- Keluhan -->
+                <div class="form-floating mt-4">
+                  <textarea
+                    name="keluhan"
+                    rows="3"
+                    class="form-control"
+                    required
+                  ></textarea>
+                  <label for="floatingTextarea" class="fw-semibold"
+                    >Keluhan</label
+                  >
+                </div>
+              </div>
+              <hr />
+
               <label
                 for="stop_code"
                 class="form-label fw-semibold text-dark mb-2"
