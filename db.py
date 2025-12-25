@@ -51,9 +51,9 @@ def init_mysql():
     create_customers = """
         CREATE TABLE IF NOT EXISTS customers (
             id_pel VARCHAR(50) PRIMARY KEY,
-            nama VARCHAR(255),
+            nama_pel VARCHAR(255),
             tanggal_datang DATETIME,
-            keluhan TEXT
+            kronologi TEXT
         )
     """
     cursor.execute(create_customers)
@@ -113,16 +113,16 @@ def get_history():
     return rows
 
 
-def add_customer(id_pel, nama, tanggal_datang, keluhan):
+def add_customer(id_pel, nama, tanggal_datang, kronologi):
     conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute(
         """
-        INSERT IGNORE INTO customers (id_pel, nama, tanggal_datang, keluhan)
+        INSERT IGNORE INTO customers (id_pel, nama_pel, tanggal_datang, kronologi)
         VALUES (%s, %s, %s, %s)
         """,
-        (id_pel, nama, tanggal_datang, keluhan),
+        (id_pel, nama, tanggal_datang, kronologi),
     )
 
     conn.commit()

@@ -27,12 +27,12 @@ def diagnose():
     stop_code = request.form.get("stop_code", "").strip().upper()
 
     id_pel = request.form.get("id_pel")
-    nama = request.form.get("nama")
-    keluhan = request.form.get("keluhan")
+    nama_pel = request.form.get("nama_pel")
+    kronologi = request.form.get("kronologi")
     tanggal_datang = datetime.now()
 
     # tambahkan ke tabel pelanggan
-    add_customer(id_pel, nama, tanggal_datang, keluhan)
+    add_customer(id_pel, nama_pel, tanggal_datang, kronologi)
 
     # diagnose
     hasil = diagnosis_system.diagnose_from_bsod_code(stop_code)
