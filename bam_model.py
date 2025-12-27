@@ -1,9 +1,13 @@
 import numpy as np
 import pandas as pd
+from config import DATASET_PATH
+
+CSV_NAME = DATASET_PATH
 
 
 class BAMBSODDiagnosis:
-    def __init__(self, dataset_path="bsod_dataset-V3.csv"):
+
+    def __init__(self, dataset_path=CSV_NAME):
         # Load dataset
         self.df = pd.read_csv(dataset_path, sep=";")
 
@@ -174,7 +178,7 @@ class BAMBSODDiagnosis:
 # ===== USAGE EXAMPLE =====
 if __name__ == "__main__":
     # Initialize the system
-    diagnosis_system = BAMBSODDiagnosis("bsod_dataset-V2.csv")
+    diagnosis_system = BAMBSODDiagnosis(CSV_NAME)
 
     # Validate system
     diagnosis_system.validate_system()
@@ -200,3 +204,35 @@ if __name__ == "__main__":
 
     # Example 3: Get available symptoms
     print(f"\n3. Available Symptoms: {diagnosis_system.get_gejala_list()}")
+
+
+def confusion_matrix(self):
+    labels = self.labels
+    matrix = {l: {k: 0 for k in labels} for l in labels}
+
+    for _, row in self.df.iterrows():
+        gejala = row[self.gejala_cols].values.tolist()
+        expected = row["Kode_Penyebab"]
+
+        result = self.diagnose_from_gejala(gejala)
+        predicted = result["kode_penyebab"]
+
+        if predicted in labels:
+            matrix[expected][predicted] += 1
+
+    return matrix
+
+
+def print_confusion_matrix(self):
+    matrix = self.confusion_matrix()
+    labels = self.labels
+
+    print("\n=== CONFUSION MATRIX ===")
+    header = "Actual\\Pred".ljust(12) + "".join(l.ljust(8) for l in labels)
+    print(header)
+
+    for actual in labels:
+        row = actual.ljust(12)
+        for predicted in labels:
+            row += str(matrix[actual][predicted]).ljust(8)
+        print(row)

@@ -1,19 +1,21 @@
 import mysql.connector
 from mysql.connector import errorcode
 from datetime import datetime
-
-DB_NAME = "bsod_app"
+from config import DB_CONFIG
 
 
 def get_root_connection():
     return mysql.connector.connect(
-        host="localhost", user="root", password=""  # ganti kalau password root-mu ada
+        host=DB_CONFIG["HOST"], user=DB_CONFIG["USER"], password=DB_CONFIG["PW"]
     )
 
 
 def get_db_connection():
     return mysql.connector.connect(
-        host="localhost", user="root", password="", database=DB_NAME
+        host=DB_CONFIG["HOST"],
+        user=DB_CONFIG["USER"],
+        password=DB_CONFIG["PW"],
+        database=DB_CONFIG["DB_NAME"],
     )
 
 
@@ -22,7 +24,7 @@ def init_mysql():
     root_conn = get_root_connection()
     root_cursor = root_conn.cursor()
 
-    root_cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DB_NAME}")
+    root_cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DB_CONFIG["DB_NAME"]}")
     root_conn.commit()
 
     root_cursor.close()

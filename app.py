@@ -4,10 +4,13 @@ from bam_model import BAMBSODDiagnosis
 from db import add_history, get_history, init_mysql, add_customer
 from datetime import datetime
 import pandas as pd
+from config import DATASET_PATH
+from flask_compress import Compress
+
 
 app = Flask(__name__)
-dataset_path = "bsod_dataset-V3.csv"
-diagnosis_system = BAMBSODDiagnosis(dataset_path)
+Compress(app)
+diagnosis_system = BAMBSODDiagnosis(DATASET_PATH)
 
 init_mysql()
 
@@ -58,7 +61,7 @@ def about():
 
 @app.route("/dataset")
 def dataset():
-    df = pd.read_csv(dataset_path, sep=";")
+    df = pd.read_csv(DATASET_PATH, sep=";")
     data = df.to_dict(orient="records")
     columns = df.columns.tolist()
     return render_template(
