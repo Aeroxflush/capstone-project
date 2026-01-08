@@ -27,7 +27,7 @@ $(document).ready(function () {
     $(document).ready(function () {
       $("#historyTable").DataTable({
         responsive: true,
-        pageLength: 10,
+        pageLength: 5,
         lengthMenu: [
             [10, 15, 25, -1],
             [10, 15, 25, "Semua"],
@@ -58,6 +58,9 @@ $(document).ready(function () {
       confidence,
       waktu
     ) {
+      document.getElementById("detailEmpty").classList.add("d-none");
+      document.getElementById("detailContent").classList.remove("d-none");
+      
       document.getElementById("detailStopCode").textContent = stopCode;
       document.getElementById("detailPenyebab").textContent = penyebab;
       document.getElementById("detailKeparahan").innerHTML =
@@ -66,28 +69,44 @@ $(document).ready(function () {
       document.getElementById("detailConfidence").innerHTML =
         getConfidenceBadge(parseInt(confidence));
       document.getElementById("detailWaktu").textContent = waktu;
+      document.getElementById("detailStopCode").classList.add("fs-6");
+      document.getElementById("detailPenyebab").classList.add("fw-semibold");
 
-      var modal = new bootstrap.Modal(document.getElementById("detailModal"));
-      modal.show();
+      const panel = document.getElementById("detailPanel");
+      panel.classList.remove("d-none", "animate__fadeOut");
+      panel.classList.add("animate__fadeIn");
+
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function getSeverityBadge(severity) {
       if (severity === "Critical") {
-        return '<span class="badge bg-danger">Critical</span>';
-      } else if (severity === "High" || severity === "Medium") {
-        return '<span class="badge bg-warning">' + severity + "</span>";
+        return '<span class="badge bg-danger fs-6">Critical</span>';
+      } else if (severity === "High") {
+        return '<span class="badge bg-warning fs-6">High</span>';
+      } else if (severity === "Medium") {
+        return '<span class="badge bg-info fs-6">Medium</span>';
       } else {
-        return '<span class="badge bg-secondary">' + severity + "</span>";
+        return '<span class="badge bg-secondary fs-6">' + severity + "</span>";
       }
     }
 
     function getConfidenceBadge(confidence) {
-      if (confidence >= 70) {
-        return '<span class="badge bg-danger">' + confidence + "%</span>";
+      if (confidence >= 90) {
+        return `<span class="badge bg-success fs-6 px-3 py-2">
+                  <i class="bi bi-shield-check me-1"></i>${confidence}%
+                </span>`;
+      } else if (confidence >= 70) {
+        return `<span class="badge bg-warning fs-6 px-3 py-2">
+                  <i class="bi bi-shield-exclamation me-1"></i>${confidence}%
+                </span>`;
       } else {
-        return '<span class="badge bg-warning">' + confidence + "%</span>";
+        return `<span class="badge bg-danger fs-6 px-3 py-2">
+                  <i class="bi bi-shield-x me-1"></i>${confidence}%
+                </span>`;
       }
     }
+
 
     // Initialize tooltips
     document.addEventListener("DOMContentLoaded", function () {

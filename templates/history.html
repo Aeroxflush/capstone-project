@@ -2,12 +2,13 @@
 {% block content %}
 
 <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}" />
+<script src="{{ url_for('static', filename='tables.js') }}" defer></script>
 <div class="container-fluid py-0 px-3">
-  <div class="row mb-3 sticky-top bg-white py-0 border-bottom">
+  <div class="row mb-2 sticky-top bg-white py-1 border-bottom">
     <div class="col">
-      <h5 class="mb-0 text-primary">
+      <h6 class="mb-0 text-primary">
         <i class="bi bi-clock-history me-2"></i>Riwayat
-      </h5>
+      </h6>
       <small class="text-muted"
         ><strong>{{ data|length }}</strong> riwayat diagnosa</small
       >
@@ -28,7 +29,7 @@
     <div class="table-responsive">
       <table
         id="historyTable"
-        class="table table-hover table-striped-columns align-middle"
+        class="table table-hover table-striped-columns align-middle table-sm animate__animated animate__fadeInUp"
       >
         <thead class="table-dark">
           <tr>
@@ -87,6 +88,66 @@
           {% endfor %}
         </tbody>
       </table>
+      <!-- Detail Panel (di bawah tabel) -->
+      <div
+        id="detailPanel"
+        class="card mt-4 border-0 shadow-sm animate__animated"
+      >
+        <div
+          class="card-body text-center py-5 animate__animated animate__bounce animate__repeat-2"
+          id="detailEmpty"
+        >
+          <i class="bi bi-eye-slash fs-1 text-muted mb-3"></i>
+          <h6 class="text-muted">Detail Diagnosa</h6>
+          <p class="text-muted small mb-0">
+            Klik ikon <strong>👁️</strong> pada salah satu baris untuk melihat
+            detail diagnosa
+          </p>
+        </div>
+
+        <div id="detailContent" class="d-none">
+          <div class="card-header bg-light">
+            <h6 class="mb-0"><i class="bi bi-eye me-2"></i>Detail Diagnosa</h6>
+          </div>
+
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-12 col-md-6 mb-2">
+                <small class="text-muted">Stop Code</small>
+                <div id="detailStopCode" class="fw-bold font-monospace"></div>
+              </div>
+              <div class="col-12 col-md-6 text-md-end">
+                <small class="text-muted">Confidence</small><br />
+                <span id="detailConfidence"></span>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-12 col-md-4 mb-2">
+                <small class="text-muted">Penyebab</small>
+                <div id="detailPenyebab" class="fw-semibold"></div>
+              </div>
+              <div class="col-6 col-md-4">
+                <small class="text-muted">Keparahan</small><br />
+                <span id="detailKeparahan"></span>
+              </div>
+              <div class="col-6 col-md-4">
+                <small class="text-muted">Waktu Diagnosa</small>
+                <div id="detailWaktu"></div>
+              </div>
+            </div>
+
+            <hr />
+
+            <div>
+              <h6 class="text-primary mb-1">
+                <i class="bi bi-journal-text me-1"></i> Deskripsi
+              </h6>
+              <p id="detailDeskripsi" class="text-muted mb-0"></p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     {% else %}
     <div class="text-center py-5">
@@ -100,59 +161,5 @@
     {% endif %}
   </div>
 
-  <!-- Modal buat detail -->
-  <div class="modal fade" id="detailModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Detail Diagnosa</h5>
-          <button
-            type="button"
-            class="btn-close"
-            data-bs-dismiss="modal"
-          ></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="col-md-6 lh-1">
-              <p>
-                <strong>Stop Code:</strong>
-                <span id="detailStopCode" class="font-monospace fw-bold"></span>
-              </p>
-              <p>
-                <strong>Penyebab:</strong> <span id="detailPenyebab"></span>
-              </p>
-              <p>
-                <strong>Tingkat Keparahan:</strong>
-                <span id="detailKeparahan"></span>
-              </p>
-            </div>
-            <div class="col-md-6 lh-1">
-              <p>
-                <strong>Confidence:</strong> <span id="detailConfidence"></span>
-              </p>
-              <p><strong>Waktu:</strong> <span id="detailWaktu"></span></p>
-            </div>
-          </div>
-          <div class="row mt-3">
-            <div class="col-12 lh-1">
-              <p><strong>Deskripsi:</strong></p>
-              <p id="detailDeskripsi" class="text-muted"></p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button
-            type="button"
-            class="btn btn-secondary"
-            data-bs-dismiss="modal"
-          >
-            Tutup
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script src="{{ url_for('static', filename='tables.js') }}" defer></script>
   {% endblock %}
 </div>

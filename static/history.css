@@ -4,13 +4,39 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
+
 .card {
   border: none;
   border-radius: 12px;
 }
+
 .table-hover tbody tr:hover {
   background-color: rgba(0, 123, 255, 0.05) !important;
   transform: translateY(-1px);
   transition: all 0.2s ease;
   font-size: 1.375em;
+}
+
+.modal-body hr {
+  opacity: 0.15;
+}
+
+#detailStopCode {
+  letter-spacing: 0.5px;
+}
+
+.modal-body p {
+  line-height: 1.5;
+}
+
+@media (max-width: 1366px) {
+  #historyTable th,
+  #historyTable td {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  #detailPanel {
+    font-size: 0.9rem;
+  }
 }
