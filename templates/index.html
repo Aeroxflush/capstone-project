@@ -189,7 +189,7 @@ endblock %} {% block content %}
                       >{{ diagnosis.confidence }}%</span
                     >
                     {% elif diagnosis.confidence >= 70 %}
-                    <span class="badge bg-warning"
+                    <span class="badge bg-warning text-black"
                       >{{ diagnosis.confidence }}%</span
                     >
                     {% else %}
@@ -219,7 +219,7 @@ endblock %} {% block content %}
             <div class="col-6 col-md-3">
               <a
                 href="/diagnose"
-                class="btn btn-primary w-100 d-flex align-items-center justify-content-center py-2"
+                class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center py-2"
               >
                 <i class="bi bi-search me-2"></i>Diagnosa BSOD
               </a>

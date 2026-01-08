@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}" />
 <script src="{{ url_for('static', filename='tables.js') }}" defer></script>
 <div class="container-fluid py-0 px-3">
-  <div class="row mb-2 bg-white py-1 border-bottom">
+  <div class="row mb-2 sticky-top bg-white py-1 rounded border-bottom">
     <div class="col">
       <h6 class="mb-0 text-primary">
         <i class="bi bi-clock-history me-2"></i>Riwayat
@@ -13,7 +13,7 @@
         ><strong>{{ data|length }}</strong> riwayat diagnosa</small
       >
     </div>
-    <div class="col-auto">
+    <div class="col-auto mt-2">
       <span>
         <i class="bi bi-info-circle me-1"></i>
         <small class="text-muted">
@@ -59,7 +59,7 @@
               {% elif row[6] == 'High' %}
               <span class="badge bg-warning text-dark">High</span>
               {% elif row[6] == 'Medium' %}
-              <span class="badge bg-warning text-dark">Medium</span>
+              <span class="badge bg-info">Medium</span>
               {% else %}
               <span class="badge bg-secondary">{{ row[6] }}</span>
               {% endif %}

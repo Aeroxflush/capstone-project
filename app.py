@@ -19,6 +19,8 @@ app = Flask(__name__)
 Compress(app)
 diagnosis_system = BAMBSODDiagnosis(DATASET_PATH)
 
+app.secret_key = "capstone-bsod-secret-key"
+
 init_mysql()
 
 

@@ -3,9 +3,9 @@ content %}
 
 <div class="container-fluid py-0 px-3">
   <!-- Compact Header -->
-  <div class="row mb-3 sticky-top bg-white py-0 border-bottom">
+  <div class="row mb-3 sticky-top bg-white py-0 rounded border">
     <div class="col">
-      <h5 class="mb-0 text-primary">
+      <h5 class="mb-0 mt-0 text-primary fs-5">
         <i class="bi bi-database me-2"></i>Isi Dataset
       </h5>
       <small class="text-muted">
@@ -13,11 +13,9 @@ content %}
         Records telah dimuat
       </small>
     </div>
-    <div class="col-auto text-muted small">
-      <span class="small">
-        <i
-          class="bi bi-info-circle me-1 animate__animated animate__tada animate__repeat-3 animate__slower"
-        ></i>
+    <div class="col-auto text-muted small mt-3">
+      <span>
+        <i class="bi bi-info-circle me-1"></i>
         Tahan
         <span class="badge bg-black"><i class="bi bi-shift"></i> Shift</span>
         sambil scroll mouse untuk geser kiri-kanan pada tabel</span
@@ -29,92 +27,54 @@ content %}
   <div class="table-responsive">
     <table
       id="datasetTable"
-      class="table table-sm table-striped table-bordered table-hover mb-0"
+      class="table table-sm table-striped table-bordered table-hover mb-0 animate__animated animate__fadeInUp"
     >
-      <thead class="table-light border border-black border-top-0">
-        <tr class="">
-          <th class="border-0"></th>
-          <th
-            colspan="7"
-            class="px-0 py-0 border border-black border-top-0 fw-semibold fs-6 text-center bg-light"
-          >
-            Gejala
-          </th>
-          <th class="border-0"></th>
-          <th class="border-0"></th>
-          <th class="border-0"></th>
-          <th class="border-0"></th>
-          <th class="border-0"></th>
-        </tr>
+      <thead class="table-light">
+        <!-- Baris grup -->
         <tr>
-          <th
-            class="border border-black border-top-0 fw-semibold fs-6 text-start"
-          >
+          <th rowspan="2" class="align-middle text-start fw-semibold border">
             Stop Code
           </th>
-          <!-- Stop Code -->
-          <th
-            class="px-2 border border-black border-top-0 fw-semibold small text-center"
-          >
-            Memory
-          </th>
-          <th
-            class="px-2 border border-black border-top-0 fw-semibold small text-center"
-          >
-            Driver
-          </th>
-          <th
-            class="px-2 border border-black border-top-0 fw-semibold small text-center"
-          >
-            Disk
-          </th>
-          <th
-            class="px-2 border border-black border-top-0 fw-semibold small text-center"
-          >
-            Overheat
-          </th>
-          <th
-            class="px-2 border border-black border-top-0 fw-semibold small text-center"
-          >
-            OS
-          </th>
-          <th
-            class="px-2 border border-black border-top-0 fw-semibold small text-center"
-          >
-            Software
-          </th>
-          <th
-            class="px-2 border border-black border-top-0 fw-semibold smaller text-center"
-          >
-            Hardware
-          </th>
-          <th
-            class="border border-black border-top-0 fw-semibold fs-6 text-center"
-          >
+
+          <th colspan="7" class="text-center fw-semibold border">Gejala</th>
+
+          <th rowspan="2" class="align-middle text-center fw-semibold border">
             Kode
           </th>
-          <th
-            class="border border-black border-top-0 fw-semibold fs-6 text-center"
-          >
+          <th rowspan="2" class="align-middle text-center fw-semibold border">
             Penyebab
           </th>
-          <th
-            class="border border-black border-top-0 fw-semibold fs-6 text-center"
-          >
+          <th rowspan="2" class="align-middle text-center fw-semibold border">
             Keparahan
           </th>
           <th
-            class="px-5 border border-black border-top-0 fw-semibold fs-6 text-center"
+            rowspan="2"
+            class="align-middle text-center fw-semibold border"
+            style="min-width: 150px"
           >
             Deskripsi
           </th>
           <th
-            class="px-5 border border-black border-top-0 fw-semibold fs-6 text-center"
+            rowspan="2"
+            class="align-middle text-center fw-semibold border"
+            style="min-width: 320px"
           >
             Solusi
           </th>
         </tr>
+
+        <!-- Baris detail gejala -->
+        <tr>
+          <th class="text-center small fw-semibold border">Memory</th>
+          <th class="text-center small fw-semibold border">Driver</th>
+          <th class="text-center small fw-semibold border">Disk</th>
+          <th class="text-center small fw-semibold border">Overheat</th>
+          <th class="text-center small fw-semibold border">OS</th>
+          <th class="text-center small fw-semibold border">Software</th>
+          <th class="text-center small fw-semibold border">Hardware</th>
+        </tr>
       </thead>
+
       <tbody class="small">
         {% for row in data %}
         <tr>

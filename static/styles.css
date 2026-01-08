@@ -8,6 +8,7 @@ body {
   padding: 0;
   height: 100vh;
   overflow: hidden;
+  background: linear-gradient(180deg, #f8f9fa 0%, #eef2f7 100%);
 }
 
 /* Pastikan main tidak overlap sidebar */
@@ -32,30 +33,22 @@ body {
 .container-fluid {
   height: calc(100vh - 100px);
 }
+
 .table-sm th,
 .table-sm td {
   padding: 0.3rem 0.5rem;
   font-size: 0.8rem;
 }
+
 .table-responsive {
   max-height: 660px;
 }
+
 .dataTables_wrapper {
   font-size: 0.8rem;
 }
 
-/* Media query untuk mobile */
-@media (max-width: 768px) {
-  /* Target #mainSidebar (yang akan kita tambahkan di sidebar.html)
-    agar bisa disembunyikan.
-  */
-  #mainSidebar {
-    display: none;
-  }
-
-  /* Buat .main jadi full width di mobile */
-  .main {
-    margin-left: 0;
-    width: 100%;
-  }
+thead th {
+  vertical-align: middle;
+  white-space: nowrap;
 }
