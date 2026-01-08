@@ -1,4 +1,4 @@
-{% extends 'index.html' %} {% block title %}Riwayat Diagnosa BSOD{% endblock %}
+{% extends 'base.html' %} {% block title %}Riwayat Diagnosa BSOD{% endblock %}
 {% block content %}
 
 <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}" />
@@ -16,7 +16,8 @@
       <span>
         <i class="bi bi-info-circle me-1"></i>
         <small class="text-muted">
-          Terakhir update: {{ data[0][8] if data else '-' }}
+          Terakhir update: {{ data[0][8].strftime('%d %b %Y %H:%M:%S') if data
+          else '-' }}
         </small>
       </span>
     </div>

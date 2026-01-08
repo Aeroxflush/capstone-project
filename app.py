@@ -1,7 +1,15 @@
 # app.py
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request
 from bam_model import BAMBSODDiagnosis
-from db import add_history, get_history, init_mysql, add_customer
+from db import (
+    add_history,
+    get_history,
+    init_mysql,
+    add_customer,
+    for_dashboard,
+    get_recent_diagnosis,
+    get_causes_distribution,
+)
 from datetime import datetime
 import pandas as pd
 from config import DATASET_PATH
@@ -17,7 +25,21 @@ init_mysql()
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    dashboard = for_dashboard()
+    accuracy, _ = diagnosis_system.validate_system()
+    recent_diagnosis = get_recent_diagnosis(5)
+    causes_distribution = get_causes_distribution()
+    return render_template(
+        "index.html",
+        chart_required=True,
+        last_update=dashboard.get("last_update"),
+        accuracy=round(accuracy, 2),
+        total_dataset=len(diagnosis_system.df),
+        total_categories=diagnosis_system.df["Kode_Penyebab"].nunique(),
+        total_diagnose=dashboard.get("total_diagnose"),
+        recent_diagnosis=recent_diagnosis,
+        causes_distribution=causes_distribution,
+    )
 
 
 @app.route("/diagnose")

@@ -10,6 +10,7 @@ class BAMBSODDiagnosis:
     def __init__(self, dataset_path=CSV_NAME):
         # Load dataset
         self.df = pd.read_csv(dataset_path, sep=";")
+        self.df["Stop_Code"] = self.df["Stop_Code"].astype(str).str.strip()
 
         # Get gejala columns
         self.gejala_cols = [col for col in self.df.columns if col.startswith("Gejala_")]
@@ -175,7 +176,7 @@ class BAMBSODDiagnosis:
         return accuracy, results
 
 
-# ===== USAGE EXAMPLE =====
+# ===== TEST MODEL (JIKA JALANKAN FILE) =====
 if __name__ == "__main__":
     # Initialize the system
     diagnosis_system = BAMBSODDiagnosis(CSV_NAME)

@@ -2,6 +2,7 @@ import mysql.connector
 from mysql.connector import errorcode
 from datetime import datetime
 from config import DB_CONFIG
+from typing import Dict, Any, List
 
 
 def get_root_connection():
@@ -130,3 +131,100 @@ def add_customer(id_pel, nama, tanggal_datang, kronologi):
     conn.commit()
     cursor.close()
     conn.close()
+
+
+def for_dashboard():
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute(
+        """
+        SELECT
+            COUNT(*) AS total_diagnose,
+            MAX(waktu) AS last_update
+        FROM history
+    """
+    )
+    stats = cursor.fetchone() or {
+        "total_diagnose": 0,
+        "last_update": None,
+    }
+
+    cursor.close()
+    conn.close()
+
+    return stats
+
+
+def get_recent_diagnosis(limit=5):
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute(
+        """
+        SELECT waktu, stop_code, penyebab, confidence
+        FROM history
+        ORDER BY waktu DESC
+        LIMIT %s
+    """,
+        (limit,),
+    )
+
+    data = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return data if data else []
+
+
+def get_causes_distribution():
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute(
+        """
+        SELECT 
+            penyebab,
+            COUNT(*) AS total
+        FROM history
+        GROUP BY penyebab
+        ORDER BY total DESC
+    """
+    )
+
+    rows = cursor.fetchall() or []
+
+    cursor.close()
+    conn.close()
+
+    total_all = sum(int(r["total"]) for r in rows) or 1
+
+    COLOR_MAP = {
+        "Disk Failure": ("info", "#0dcaf0"),
+        "Driver Issue": ("warning", "#ffc107"),
+        "Hardware Failure": ("danger", "#dc3545"),
+        "Overheating": ("orange", "#fd7e14"),
+        "RAM Failure": ("primary", "#0d6efd"),
+        "System File Corrupt": ("success", "#198754"),
+    }
+
+    result = []
+
+    for r in rows:
+        name = str(r["penyebab"])
+        count = int(r["total"])
+
+        color, color_code = COLOR_MAP.get(name, ("secondary", "#6c757d"))
+
+        result.append(
+            {
+                "name": name,
+                "count": count,
+                "percentage": round((count / total_all) * 100, 1),
+                "color": color,
+                "color_code": color_code,
+            }
+        )
+
+    return result

@@ -1,0 +1,13 @@
+.card {
+  border-radius: 10px;
+}
+.table tbody tr:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+.btn {
+  border-radius: 8px;
+}
+#causeChart {
+  height: 200px;
+  width: 200px;
+}
