@@ -50,29 +50,33 @@
               <span class="font-monospace">{{ row[4] }}</span>
             </td>
             <td>
-              <strong>{{ row[5] }}</strong>
+              <small>{{ row[5] }}</small>
             </td>
             <!-- Tingkat Keparahan -->
             <td class="text-center">
-              {% if row[8] in ['Critical', 'High'] %}
-              <span class="badge bg-danger">{{ row[6] }}</span>
+              {% if row[6] == 'Critical' %}
+              <span class="badge bg-danger">Critical</span>
+              {% elif row[6] == 'High' %}
+              <span class="badge bg-warning text-dark">High</span>
               {% elif row[6] == 'Medium' %}
-              <span class="badge bg-warning">Medium</span>
+              <span class="badge bg-warning text-dark">Medium</span>
               {% else %}
               <span class="badge bg-secondary">{{ row[6] }}</span>
               {% endif %}
             </td>
             <td class="text-center">
-              {% if confidence_int >= 70 %}
-              <span class="badge bg-danger">{{ row[8] }}%</span>
+              {% if confidence_int >= 90 %}
+              <span class="badge bg-success">{{ row[8] }}%</span>
+              {% elif confidence_int >= 70 %}
+              <span class="badge bg-warning text-dark">{{ row[8] }}%</span>
               {% else %}
-              <span class="badge bg-warning">{{ row[8] }}%</span>
+              <span class="badge bg-danger">{{ row[8] }}%</span>
               {% endif %}
             </td>
             <td>
               <small class="text-muted">
                 <i class="bi bi-calendar-event me-1"></i>
-                {{ row[9] }}
+                {{ row[9].strftime('%d %m %Y %H:%M:%S') }}
               </small>
             </td>
             <td>
@@ -114,7 +118,7 @@
   <!-- Detail Panel (di bawah tabel) -->
   <div id="detailPanel" class="card mt-4 border-0 shadow-sm animate__animated">
     <div
-      class="card-body text-center py-5 animate__animated animate__bounce animate__repeat-3"
+      class="card-body text-center py-5 animate__animated animate__bounce animate__repeat-3 animate__delay-2s animate__slow 2s"
       id="detailEmpty"
     >
       <i class="bi bi-eye-slash fs-1 text-muted mb-3"></i>
@@ -133,19 +137,32 @@
       <div class="card-body">
         {% set row = data[0] %}
         <div class="row mb-3">
-          <div class="col-12 col-md-4 mb-2">
+          <div
+            class="col-12 col-md-1 mb-2 animate__animated animate__tada animate__repeat-3 animate__slower"
+          >
+            <i
+              class="bi bi-person-vcard-fill fs-1 text-muted mb-3 text-center"
+            ></i>
+          </div>
+
+          <div class="col-6 col-md-4">
             <small class="text-muted">ID Pelanggan</small>
-            <div id="id_pel" class="fw-semibold">{{ row[1] }}</div>
-          </div>
+            <div id="id_pel" class="fw-semibold mb-3">{{ row[1] }}</div>
 
-          <div class="col-6 col-md-4">
             <small class="text-muted">Nama Pelanggan</small><br />
-            <span id="nama_pel">{{ row[2] }}</span>
+            <span id="nama_pel" class="fw-semibold">{{ row[2] }}</span>
           </div>
 
-          <div class="col-6 col-md-4">
-            <small class="text-muted">Kronologi</small>
-            <div id="txt_kronologi">{{ row[3] }}</div>
+          <div class="col-6 col-md-7">
+            <span class="form-label mb-1">Kronologi</span>
+            <textarea
+              class="form-control form-control-sm"
+              id="txt_kronologi"
+              rows="3"
+              readonly
+            >
+            {{ row[3] }}</textarea
+            >
           </div>
         </div>
 

@@ -1,5 +1,4 @@
-# app.py
-from flask import Flask, render_template, request
+from flask import Flask, abort, flash, redirect, render_template, request
 from bam_model import BAMBSODDiagnosis
 from db import (
     add_history,
@@ -81,6 +80,23 @@ def about():
     return render_template("about.html")
 
 
+required_cols = [
+    "Stop_Code",
+    "Gejala_Memory",
+    "Gejala_Driver",
+    "Gejala_Disk",
+    "Gejala_Overheat",
+    "Gejala_OS",
+    "Gejala_Software",
+    "Gejala_Hardware",
+    "Kode_Penyebab",
+    "Penyebab",
+    "Tingkat_Keparahan",
+    "Deskripsi",
+    "Solusi",
+]
+
+
 @app.route("/dataset")
 def dataset():
     df = pd.read_csv(DATASET_PATH, sep=";")
@@ -89,6 +105,39 @@ def dataset():
     return render_template(
         "dataset.html", data=data, columns=columns, datatables_required=True
     )
+
+
+@app.route("/change-dataset")
+def changeDataset():
+    return render_template("change-dataset.html")
+
+
+@app.route("/dataset/replace", methods=["POST"])
+def replace_dataset():
+    file = request.files["dataset"]
+    new_df = pd.read_csv(file.stream, sep=";")
+
+    if not all(c in new_df.columns for c in required_cols):
+        abort(400, "Format dataset tidak valid")
+
+    new_df.to_csv(DATASET_PATH, sep=";", index=False)
+
+    diagnosis_system.reload()
+    flash("Dataset berhasil diganti", "success")
+    return redirect("/dataset")
+
+
+@app.route("/dataset/append", methods=["POST"])
+def append_dataset():
+    new_df = pd.read_csv(request.files["dataset"].stream, sep=";")
+    old_df = pd.read_csv(DATASET_PATH, sep=";")
+
+    combined = pd.concat([old_df, new_df], ignore_index=True)
+    combined.to_csv(DATASET_PATH, sep=";", index=False)
+
+    diagnosis_system.reload()
+    flash("Dataset berhasil ditambahkan", "success")
+    return redirect("/dataset")
 
 
 if __name__ == "__main__":

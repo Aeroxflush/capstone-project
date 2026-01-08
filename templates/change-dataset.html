@@ -1,0 +1,12 @@
+{% extends 'base.html' %} {% block title %}Ganti Dataset{%endblock %} {% block
+content %}
+<form method="POST" action="/dataset/replace" enctype="multipart/form-data">
+  <input type="file" name="dataset" accept=".csv" required />
+  <button class="btn btn-danger btn-sm">Ganti Dataset</button>
+</form>
+<form method="POST" action="/dataset/append" enctype="multipart/form-data">
+  <input type="file" name="dataset" accept=".csv" required />
+  <button class="btn btn-primary btn-sm">Tambah Data</button>
+</form>
+
+{% endblock %}

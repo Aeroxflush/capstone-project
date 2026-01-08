@@ -38,9 +38,9 @@ $(document).ready(function () {
         paging: true,
         fixedHeader: true,
         ordering: false,
+        lengthChange: false,
         language: {
           search: "Cari:",
-          lengthMenu: "Tampilkan _MENU_ records",
           info: "Halaman _START_ sampai _END_",
           paginate: {
             previous: "‹",
@@ -73,7 +73,17 @@ function showDetail(
       document.getElementById("detailDeskripsi").textContent = deskripsi;
       document.getElementById("detailConfidence").innerHTML =
         getConfidenceBadge(parseInt(confidence));
-      document.getElementById("detailWaktu").textContent = waktu;
+  
+      const date = new Date(waktu.replace(" ", "T"));
+      document.getElementById("detailWaktu").textContent =
+            date.toLocaleString("id-ID", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+      });
       document.getElementById("detailStopCode").classList.add("fs-6");
       document.getElementById("detailPenyebab").classList.add("fw-semibold");
       

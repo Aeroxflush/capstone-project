@@ -1,3 +1,4 @@
+from flask import abort
 import numpy as np
 import pandas as pd
 from config import DATASET_PATH
@@ -7,9 +8,12 @@ CSV_NAME = DATASET_PATH
 
 class BAMBSODDiagnosis:
 
-    def __init__(self, dataset_path=CSV_NAME):
+    def reload(self):
+        self.__init__(DATASET_PATH)
+
+    def __init__(self, DATASET_PATH):
         # Load dataset
-        self.df = pd.read_csv(dataset_path, sep=";")
+        self.df = pd.read_csv(DATASET_PATH, sep=";")
         self.df["Stop_Code"] = self.df["Stop_Code"].astype(str).str.strip()
 
         # Get gejala columns
