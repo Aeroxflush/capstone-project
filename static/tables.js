@@ -50,7 +50,10 @@ $(document).ready(function () {
       });
     });
 
-    function showDetail(
+function showDetail(
+      idPel,
+      namaPel,
+      kronologi,
       stopCode,
       penyebab,
       keparahan,
@@ -58,8 +61,10 @@ $(document).ready(function () {
       confidence,
       waktu
     ) {
-      document.getElementById("detailEmpty").classList.add("d-none");
-      document.getElementById("detailContent").classList.remove("d-none");
+      
+      document.getElementById("id_pel").textContent = idPel;
+      document.getElementById("nama_pel").textContent = namaPel;
+      document.getElementById("txt_kronologi").textContent = kronologi;
       
       document.getElementById("detailStopCode").textContent = stopCode;
       document.getElementById("detailPenyebab").textContent = penyebab;
@@ -71,7 +76,10 @@ $(document).ready(function () {
       document.getElementById("detailWaktu").textContent = waktu;
       document.getElementById("detailStopCode").classList.add("fs-6");
       document.getElementById("detailPenyebab").classList.add("fw-semibold");
-
+      
+      // Untuk history.html
+      document.getElementById("detailEmpty").classList.add("d-none");
+      document.getElementById("detailContent").classList.remove("d-none");
       const panel = document.getElementById("detailPanel");
       panel.classList.remove("d-none", "animate__fadeOut");
       panel.classList.add("animate__fadeIn");

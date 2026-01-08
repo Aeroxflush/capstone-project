@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}" />
 <script src="{{ url_for('static', filename='tables.js') }}" defer></script>
 <div class="container-fluid py-0 px-3">
-  <div class="row mb-2 sticky-top bg-white py-1 border-bottom">
+  <div class="row mb-2 bg-white py-1 border-bottom">
     <div class="col">
       <h6 class="mb-0 text-primary">
         <i class="bi bi-clock-history me-2"></i>Riwayat
@@ -17,8 +17,8 @@
       <span>
         <i class="bi bi-info-circle me-1"></i>
         <small class="text-muted">
-          Terakhir update: {{ data[0][8].strftime('%d %b %Y %H:%M:%S') if data
-          else '-' }}
+          Terakhir update: {{ data[0][9].strftime('%d %b %Y %H:%M:%S') if data
+          and data[0][9] else '-' }}
         </small>
       </span>
     </div>
@@ -43,43 +43,53 @@
           </tr>
         </thead>
         <tbody class="small">
-          {% for row in data %} {% set confidence_int = row[7] | int %}
+          {% for row in data %} {% set confidence_int = row[8] | int %}
           <tr>
             <td class="fw-bold text-center">{{ loop.index }}</td>
             <td>
-              <span class="font-monospace">{{ row[2] }}</span>
+              <span class="font-monospace">{{ row[4] }}</span>
             </td>
             <td>
-              <strong>{{ row[3] }}</strong>
+              <strong>{{ row[5] }}</strong>
             </td>
+            <!-- Tingkat Keparahan -->
             <td class="text-center">
-              {% if row[4] in ['Critical', 'High'] %}
-              <span class="badge bg-danger">{{ row[4] }}</span>
-              {% elif row[4] == 'Medium' %}
+              {% if row[8] in ['Critical', 'High'] %}
+              <span class="badge bg-danger">{{ row[6] }}</span>
+              {% elif row[6] == 'Medium' %}
               <span class="badge bg-warning">Medium</span>
               {% else %}
-              <span class="badge bg-secondary">{{ row[4] }}</span>
+              <span class="badge bg-secondary">{{ row[6] }}</span>
               {% endif %}
             </td>
             <td class="text-center">
               {% if confidence_int >= 70 %}
-              <span class="badge bg-danger">{{ row[7] }}%</span>
+              <span class="badge bg-danger">{{ row[8] }}%</span>
               {% else %}
-              <span class="badge bg-warning">{{ row[7] }}%</span>
+              <span class="badge bg-warning">{{ row[8] }}%</span>
               {% endif %}
             </td>
             <td>
               <small class="text-muted">
                 <i class="bi bi-calendar-event me-1"></i>
-                {{ row[8] }}
+                {{ row[9] }}
               </small>
             </td>
             <td>
               <button
                 class="btn btn-sm btn-outline-primary"
-                data-bs-toggle="tooltip"
                 title="Lihat Detail"
-                onclick="showDetail('{{ row[2] }}', '{{ row[3] }}', '{{ row[4] }}', '{{ row[5] }}', '{{ row[7] }}', '{{ row[8] }}')"
+                onclick="showDetail(
+                  '{{ row[1] }}',  
+                  '{{ row[2] }}',  
+                  '{{ row[3] }}',  
+                  '{{ row[4] }}',  
+                  '{{ row[5] }}',  
+                  '{{ row[6] }}',  
+                  '{{ row[7] }}',  
+                  '{{ row[8] }}',  
+                  '{{ row[9] }}'   
+                )"
               >
                 <i class="bi bi-eye"></i>
               </button>
@@ -88,66 +98,6 @@
           {% endfor %}
         </tbody>
       </table>
-      <!-- Detail Panel (di bawah tabel) -->
-      <div
-        id="detailPanel"
-        class="card mt-4 border-0 shadow-sm animate__animated"
-      >
-        <div
-          class="card-body text-center py-5 animate__animated animate__bounce animate__repeat-2"
-          id="detailEmpty"
-        >
-          <i class="bi bi-eye-slash fs-1 text-muted mb-3"></i>
-          <h6 class="text-muted">Detail Diagnosa</h6>
-          <p class="text-muted small mb-0">
-            Klik ikon <strong>👁️</strong> pada salah satu baris untuk melihat
-            detail diagnosa
-          </p>
-        </div>
-
-        <div id="detailContent" class="d-none">
-          <div class="card-header bg-light">
-            <h6 class="mb-0"><i class="bi bi-eye me-2"></i>Detail Diagnosa</h6>
-          </div>
-
-          <div class="card-body">
-            <div class="row mb-3">
-              <div class="col-12 col-md-6 mb-2">
-                <small class="text-muted">Stop Code</small>
-                <div id="detailStopCode" class="fw-bold font-monospace"></div>
-              </div>
-              <div class="col-12 col-md-6 text-md-end">
-                <small class="text-muted">Confidence</small><br />
-                <span id="detailConfidence"></span>
-              </div>
-            </div>
-
-            <div class="row mb-3">
-              <div class="col-12 col-md-4 mb-2">
-                <small class="text-muted">Penyebab</small>
-                <div id="detailPenyebab" class="fw-semibold"></div>
-              </div>
-              <div class="col-6 col-md-4">
-                <small class="text-muted">Keparahan</small><br />
-                <span id="detailKeparahan"></span>
-              </div>
-              <div class="col-6 col-md-4">
-                <small class="text-muted">Waktu Diagnosa</small>
-                <div id="detailWaktu"></div>
-              </div>
-            </div>
-
-            <hr />
-
-            <div>
-              <h6 class="text-primary mb-1">
-                <i class="bi bi-journal-text me-1"></i> Deskripsi
-              </h6>
-              <p id="detailDeskripsi" class="text-muted mb-0"></p>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
     {% else %}
     <div class="text-center py-5">
@@ -161,5 +111,80 @@
     {% endif %}
   </div>
 
+  <!-- Detail Panel (di bawah tabel) -->
+  <div id="detailPanel" class="card mt-4 border-0 shadow-sm animate__animated">
+    <div
+      class="card-body text-center py-5 animate__animated animate__bounce animate__repeat-3"
+      id="detailEmpty"
+    >
+      <i class="bi bi-eye-slash fs-1 text-muted mb-3"></i>
+      <h6 class="text-muted">Detail Diagnosa</h6>
+      <p class="text-muted small mb-0">
+        Klik ikon <strong>👁️</strong> pada salah satu baris untuk melihat detail
+        diagnosa
+      </p>
+    </div>
+
+    <div id="detailContent" class="d-none">
+      <div class="card-header bg-light">
+        <h6 class="mb-0"><i class="bi bi-eye me-2"></i>Detail Diagnosa</h6>
+      </div>
+
+      <div class="card-body">
+        {% set row = data[0] %}
+        <div class="row mb-3">
+          <div class="col-12 col-md-4 mb-2">
+            <small class="text-muted">ID Pelanggan</small>
+            <div id="id_pel" class="fw-semibold">{{ row[1] }}</div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <small class="text-muted">Nama Pelanggan</small><br />
+            <span id="nama_pel">{{ row[2] }}</span>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <small class="text-muted">Kronologi</small>
+            <div id="txt_kronologi">{{ row[3] }}</div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12 col-md-6 mb-2">
+            <small class="text-muted">Stop Code</small>
+            <div id="detailStopCode" class="fw-bold font-monospace"></div>
+          </div>
+          <div class="col-12 col-md-6 text-md-end">
+            <small class="text-muted">Confidence</small><br />
+            <span id="detailConfidence"></span>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12 col-md-4 mb-2">
+            <small class="text-muted">Penyebab</small>
+            <div id="detailPenyebab" class="fw-semibold"></div>
+          </div>
+          <div class="col-6 col-md-4">
+            <small class="text-muted">Keparahan</small><br />
+            <span id="detailKeparahan"></span>
+          </div>
+          <div class="col-6 col-md-4">
+            <small class="text-muted">Waktu Diagnosa</small>
+            <div id="detailWaktu"></div>
+          </div>
+        </div>
+
+        <hr />
+
+        <div>
+          <h6 class="text-primary mb-1">
+            <i class="bi bi-journal-text me-1"></i> Deskripsi
+          </h6>
+          <p id="detailDeskripsi" class="text-muted mb-0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
   {% endblock %}
 </div>

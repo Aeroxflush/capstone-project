@@ -108,9 +108,26 @@ def get_history():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM history ORDER BY id_hist DESC")
-    rows = cursor.fetchall()
+    cursor.execute(
+        """
+        SELECT
+            h.id_hist,          
+            h.id_pel,           
+            c.nama_pel,         
+            c.kronologi,        
+            h.stop_code,        
+            h.penyebab,         
+            h.tingkat_keparahan,
+            h.deskripsi,        
+            h.confidence,       
+            h.waktu             
+        FROM history h
+        JOIN customers c ON h.id_pel = c.id_pel
+        ORDER BY h.id_hist DESC
+    """
+    )
 
+    rows = cursor.fetchall()
     cursor.close()
     conn.close()
     return rows
