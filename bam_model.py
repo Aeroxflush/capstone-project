@@ -169,7 +169,7 @@ class BAMBSODDiagnosis:
 
         accuracy = (correct / total) * 100
 
-        print("=== SYSTEM VALIDATION ===")
+        print("=== VALIDASI SISTEM ===")
         for result in results:
             status_icon = "✓" if result["status"] else "✗"
             print(
@@ -182,62 +182,30 @@ class BAMBSODDiagnosis:
 
 # ===== TEST MODEL (JIKA JALANKAN FILE) =====
 if __name__ == "__main__":
-    # Initialize the system
+    # Inisialisasi sistem
     diagnosis_system = BAMBSODDiagnosis(CSV_NAME)
 
-    # Validate system
+    # Validasi sistem
     diagnosis_system.validate_system()
 
     print("\n" + "=" * 50)
     print("BSOD DIAGNOSIS SYSTEM READY!")
     print("=" * 50)
 
-    # Example 1: Diagnose from BSOD code
-    print("\n1. Diagnose from BSOD Code:")
+    # Contoh 1: Diagnosis berdasarkan kode BSOD
+    print("\n1. Diagnosis berdasarkan kode BSOD:")
     result1 = diagnosis_system.diagnose_from_bsod_code("MEMORY_MANAGEMENT")
     print(f"   Result: {result1['kode_penyebab']} - {result1['penyebab']}")
     print(f"   Confidence: {result1['confidence']:.1f}%")
 
-    # Example 2: Diagnose from symptoms
-    print("\n2. Diagnose from Symptoms:")
-    # [Memory, Driver, Disk, Overheat, OS, Software, Hardware]
-    gejala_input = [1, 0, 0, 0, 0, 0, 0]  # Only memory symptoms
+    # Contoh 2: Diagnosis berdasarkan gejala
+    print("\n2. Diagnosis berdasarkan gejala:")
+    # [Memori, Pengemudi, Disk, Overheat, Sistem Operasi, Perangkat Lunak, Perangkat Keras]
+    gejala_input = [1, 0, 0, 0, 0, 0, 0]  # Sesuai dengan MEMORY_MANAGEMENT
     result2 = diagnosis_system.diagnose_from_gejala(gejala_input)
     print(f"   Input: {gejala_input}")
     print(f"   Result: {result2['kode_penyebab']} - {result2['penyebab']}")
     print(f"   Confidence: {result2['confidence']:.1f}%")
 
     # Example 3: Get available symptoms
-    print(f"\n3. Available Symptoms: {diagnosis_system.get_gejala_list()}")
-
-
-def confusion_matrix(self):
-    labels = self.labels
-    matrix = {l: {k: 0 for k in labels} for l in labels}
-
-    for _, row in self.df.iterrows():
-        gejala = row[self.gejala_cols].values.tolist()
-        expected = row["Kode_Penyebab"]
-
-        result = self.diagnose_from_gejala(gejala)
-        predicted = result["kode_penyebab"]
-
-        if predicted in labels:
-            matrix[expected][predicted] += 1
-
-    return matrix
-
-
-def print_confusion_matrix(self):
-    matrix = self.confusion_matrix()
-    labels = self.labels
-
-    print("\n=== CONFUSION MATRIX ===")
-    header = "Actual\\Pred".ljust(12) + "".join(l.ljust(8) for l in labels)
-    print(header)
-
-    for actual in labels:
-        row = actual.ljust(12)
-        for predicted in labels:
-            row += str(matrix[actual][predicted]).ljust(8)
-        print(row)
+    print(f"\n3. Gejala yang tersedia: {diagnosis_system.get_gejala_list()}")

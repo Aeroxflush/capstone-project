@@ -211,28 +211,26 @@ def get_causes_distribution():
     )
 
     rows = cursor.fetchall() or []
-
     cursor.close()
     conn.close()
 
-    total_all = sum(int(r["total"]) for r in rows) or 1
+    total_all = sum(r["total"] for r in rows) or 1
 
     COLOR_MAP = {
-        "Disk Failure": ("info", "#0dcaf0"),
         "Driver Issue": ("warning", "#ffc107"),
+        "Disk Failure": ("info", "#0dcaf0"),
         "Hardware Failure": ("danger", "#dc3545"),
-        "Overheating": ("orange", "#fd7e14"),
+        "Overheating": ("secondary", "#6c757d"),
         "RAM Failure": ("primary", "#0d6efd"),
         "System File Corrupt": ("success", "#198754"),
     }
 
     result = []
-
     for r in rows:
-        name = str(r["penyebab"])
-        count = int(r["total"])
+        name = r["penyebab"]
+        count = r["total"]
 
-        color, color_code = COLOR_MAP.get(name, ("secondary", "#6c757d"))
+        color, color_code = COLOR_MAP.get(name, ("dark", "#343a40"))
 
         result.append(
             {

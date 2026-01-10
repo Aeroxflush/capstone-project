@@ -14,14 +14,6 @@ function fillExample(code) {
   }, 200);
 }
 
-function resetForm() {
-  const form = document.getElementById("diagnosisForm");
-  if (!form) return;
-
-  form.reset();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
 // --- CSV ---
 async function fetchCSVData() {
   try {

@@ -7,16 +7,49 @@ content %}
 <script src="{{ url_for('static', filename='diagnose.js') }}" defer></script>
 <script>
   // Untuk #suggestion-wrapper
-  let csvPath = "{{ url_for('static', filename='bsod_dataset-V3.csv') }}";
+  let csvPath = "{{ url_for('static', filename='bsod_dataset.csv') }}";
   fetch(csvPath);
 </script>
 
-<div class="container-fluid py-4">
+<div class="container-fluid">
   <div class="row">
+    <!-- Info Box -->
+    <div
+      class="card border-0 bg-light mb-3 shadow-sm animate__animated animate__fadeInDown"
+    >
+      <div class="card-body">
+        <h6 class="text-primary mb-2">
+          <i class="bi bi-question-circle me-1"></i>
+          Cara Menggunakan
+        </h6>
+        <div class="small text-muted mb-0 row align-items-center">
+          <div class="col-5">
+            Masukkan Stop Code BSOD ke form sebelah kanan,
+          </div>
+          <div class="col-3 text-center">Klik "Proses!",</div>
+          <div class="col-4">Lihat hasil diagnosis di sebelah kiri</div>
+        </div>
+      </div>
+    </div>
     {% include 'result.html' %}
 
     <!-- Diagnosis Form - SEBELAH KANAN -->
-    <div class="col-12 col-lg-6 animate__animated animate__fadeInDown">
+    <div
+      class="col-12 col-lg-6 animate__animated animate__fadeInDown animate__faster pb-4"
+    >
+      <!-- Quick Examples -->
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+          <h6 class="text-muted mb-3 text-center">
+            <i class="bi bi-lightning me-2"></i>
+            Contoh Stop Code
+          </h6>
+          <div
+            class="row g-2 text-center font-monospace"
+            id="suggestion-wrapper"
+          ></div>
+        </div>
+      </div>
       <!-- Diagnosis Form -->
       <div class="card shadow-lg border-0">
         <div class="card-body p-2">
@@ -127,35 +160,6 @@ content %}
               </button>
             </div>
           </form>
-        </div>
-      </div>
-
-      <!-- Quick Examples -->
-      <div class="card shadow-sm border-0 mt-4">
-        <div class="card-body">
-          <h6 class="text-muted mb-3 text-center">
-            <i class="bi bi-lightning me-2"></i>
-            Contoh Stop Code
-          </h6>
-          <div
-            class="row g-2 text-center font-monospace"
-            id="suggestion-wrapper"
-          ></div>
-        </div>
-      </div>
-
-      <!-- Info Box -->
-      <div class="card border-0 bg-light mt-4">
-        <div class="card-body">
-          <h6 class="text-primary mb-3">
-            <i class="bi bi-question-circle me-2"></i>
-            Cara Menggunakan
-          </h6>
-          <ol class="small text-muted mb-0">
-            <li class="mb-2">Masukkan Stop Code BSOD ke form di atas</li>
-            <li class="mb-2">Klik "Proses!"</li>
-            <li>Lihat hasil diagnosis di sebelah kiri</li>
-          </ol>
         </div>
       </div>
     </div>

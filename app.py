@@ -1,4 +1,4 @@
-from flask import Flask, abort, flash, redirect, render_template, request
+from flask import Flask, abort, flash, redirect, render_template, request, send_file
 from bam_model import BAMBSODDiagnosis
 from db import (
     add_history,
@@ -140,6 +140,16 @@ def append_dataset():
     diagnosis_system.reload()
     flash("Dataset berhasil ditambahkan", "success")
     return redirect("/dataset")
+
+
+@app.route("/dataset/download")
+def download_dataset():
+    today = datetime.now().strftime("%Y-%m-%d")
+    filename = f"dataset_bsod_{today}.csv"
+
+    return send_file(
+        DATASET_PATH, mimetype="text/csv", as_attachment=True, download_name=filename
+    )
 
 
 if __name__ == "__main__":

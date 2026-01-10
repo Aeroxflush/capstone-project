@@ -10,13 +10,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const ctx = canvas.getContext("2d");
 
   const causeData = {
-    labels: causes.map(c => c.name),
-    datasets: [{
-      data: causes.map(c => c.count),
-      backgroundColor: causes.map(c => c.color_code),
-      borderWidth: 1
+  labels: causes.map(c => c.name),
+  datasets: [{
+    data: causes.map(c => c.count),
+    backgroundColor: causes.map(c => c.color_code),
+    borderWidth: 1
     }]
   };
+
 
   new Chart(ctx, {
     type: "pie",

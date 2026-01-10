@@ -4,7 +4,9 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}" />
 <script src="{{ url_for('static', filename='tables.js') }}" defer></script>
 <div class="container-fluid py-0 px-3">
-  <div class="row mb-2 sticky-top bg-white py-1 rounded border-bottom">
+  <div
+    class="row mb-2 sticky-top bg-white py-1 rounded border-bottom border-top border-opacity-10 shadow-sm"
+  >
     <div class="col">
       <h6 class="mb-0 text-primary">
         <i class="bi bi-clock-history me-2"></i>Riwayat
@@ -118,7 +120,7 @@
   <!-- Detail Panel (di bawah tabel) -->
   <div id="detailPanel" class="card mt-4 border-0 shadow-sm animate__animated">
     <div
-      class="card-body text-center py-5 animate__animated animate__bounce animate__repeat-3 animate__delay-2s animate__slow 2s"
+      class="card-body text-center py-5 animate__animated animate__bounce animate__repeat-3 animate__delay-2s animate__slow"
       id="detailEmpty"
     >
       <i class="bi bi-eye-slash fs-1 text-muted mb-3"></i>
@@ -128,9 +130,11 @@
         diagnosa
       </p>
     </div>
+  </div>
 
-    <div id="detailContent" class="d-none">
-      <div class="card-header bg-light">
+  <div class="pb-4">
+    <div id="detailContent" class="card shadow-sm d-none">
+      <div class="card-header bg-light border-top border-opacity-50">
         <h6 class="mb-0"><i class="bi bi-eye me-2"></i>Detail Diagnosa</h6>
       </div>
 

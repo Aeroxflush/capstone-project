@@ -129,15 +129,13 @@ endblock %} {% block content %}
                     class="d-flex justify-content-between align-items-center"
                   >
                     <div>
-                      <small
-                        ><span class="text-{{ cause.color }} me-2"
-                          >{{ cause.name }}</span
-                        ></small
-                      >
+                      <small class="text-{{ cause.color }}">
+                        {{ cause.name }}
+                      </small>
                     </div>
-                    <span class="fw-bold"
-                      >{{ cause.count }} ({{ cause.percentage }}%)</span
-                    >
+                    <span class="fw-bold">
+                      {{ cause.count }} ({{ cause.percentage }}%)
+                    </span>
                   </div>
                 </div>
                 {% endfor %}
