@@ -139,8 +139,10 @@ def add_customer(id_pel, nama, tanggal_datang, kronologi):
 
     cursor.execute(
         """
-        INSERT IGNORE INTO customers (id_pel, nama_pel, tanggal_datang, kronologi)
+        INSERT INTO customers (id_pel, nama_pel, tanggal_datang, kronologi)
         VALUES (%s, %s, %s, %s)
+        ON DUPLICATE KEY UPDATE
+            nama_pel = VALUES(nama_pel)
         """,
         (id_pel, nama, tanggal_datang, kronologi),
     )

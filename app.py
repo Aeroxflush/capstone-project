@@ -23,6 +23,8 @@ app.secret_key = "capstone-bsod-secret-key"
 
 init_mysql()
 
+SYSTEM_ACCURACY, _ = diagnosis_system.validate_system()
+
 
 @app.route("/")
 def index():
@@ -34,7 +36,7 @@ def index():
         "index.html",
         chart_required=True,
         last_update=dashboard.get("last_update"),
-        accuracy=round(accuracy, 2),
+        accuracy=round(SYSTEM_ACCURACY, 2),
         total_dataset=len(diagnosis_system.df),
         total_categories=diagnosis_system.df["Kode_Penyebab"].nunique(),
         total_diagnose=dashboard.get("total_diagnose"),
