@@ -139,7 +139,7 @@
       </div>
 
       <div class="card-body">
-        {% set row = data[0] %}
+        {% if data %} {% set row = data[0] %}
         <div class="row mb-3">
           <div
             class="col-12 col-md-1 mb-2 animate__animated animate__tada animate__repeat-3 animate__slower"
@@ -204,6 +204,7 @@
           </h6>
           <p id="detailDeskripsi" class="text-muted mb-0"></p>
         </div>
+        {% endif %}
       </div>
     </div>
   </div>
